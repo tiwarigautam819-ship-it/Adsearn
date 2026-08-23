@@ -1,1 +1,324 @@
+{
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: Arial, sans-serif;
+}
 
+
+body {
+background: #f4f7f5;
+color: #17201a;
+}
+
+.container {
+width: 100%;
+max-width: 480px;
+margin: auto;
+min-height: 100vh;
+background: #ffffff;
+box-shadow: 0 0 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Header */
+.header {
+background: #16a34a;
+color: white;
+padding: 18px 16px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.logo {
+font-size: 23px;
+font-weight: 800;
+}
+
+.balance {
+background: rgba(255, 255, 255, 0.18);
+padding: 8px 12px;
+border-radius: 10px;
+text-align: right;
+}
+
+.balance small {
+display: block;
+font-size: 11px;
+opacity: 0.9;
+}
+
+.balance strong {
+font-size: 18px;
+}
+
+/* Main */
+.main {
+padding: 20px 16px 30px;
+}
+
+.hero {
+text-align: center;
+padding: 20px 10px 24px;
+}
+
+.hero h1 {
+font-size: 28px;
+margin-bottom: 8px;
+}
+
+.hero p {
+color: #68736b;
+font-size: 14px;
+}
+
+/* Earn Card */
+.earn-card {
+background: linear-gradient(135deg, #ecfdf3, #f7fff9);
+border: 1px solid #bbf7d0;
+border-radius: 18px;
+padding: 22px 18px;
+text-align: center;
+margin-bottom: 18px;
+}
+
+.earn-icon {
+width: 58px;
+height: 58px;
+margin: 0 auto 12px;
+background: #16a34a;
+color: white;
+border-radius: 50%;
+display: flex;
+justify-content: center;
+align-items: center;
+font-size: 25px;
+}
+
+.earn-card h2 {
+font-size: 20px;
+margin-bottom: 7px;
+}
+
+.earn-card p {
+color: #66716a;
+font-size: 13px;
+margin-bottom: 17px;
+}
+
+.watch-btn {
+width: 100%;
+border: none;
+background: #16a34a;
+color: white;
+padding: 14px;
+border-radius: 11px;
+font-size: 16px;
+font-weight: bold;
+cursor: pointer;
+transition: 0.2s;
+}
+
+.watch-btn:hover {
+background: #15803d;
+}
+
+.watch-btn:active {
+transform: scale(0.98);
+}
+
+/* Statistics */
+.stats {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+margin-bottom: 18px;
+}
+
+.stat-box {
+background: #f8faf9;
+border: 1px solid #e5e9e6;
+border-radius: 13px;
+padding: 15px;
+}
+
+.stat-box small {
+color: #747e77;
+font-size: 12px;
+}
+
+.stat-box strong {
+display: block;
+margin-top: 5px;
+font-size: 20px;
+}
+
+/* Withdrawal */
+.withdraw-card {
+border: 1px solid #e3e7e4;
+border-radius: 18px;
+padding: 20px 17px;
+margin-bottom: 18px;
+}
+
+.withdraw-title {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 6px;
+}
+
+.withdraw-title h2 {
+font-size: 19px;
+}
+
+.minimum {
+font-size: 11px;
+color: #16a34a;
+background: #ecfdf3;
+padding: 6px 8px;
+border-radius: 7px;
+}
+
+.withdraw-card p {
+color: #737b76;
+font-size: 12px;
+margin-bottom: 16px;
+}
+
+.input-group {
+margin-bottom: 12px;
+}
+
+.input-group label {
+display: block;
+font-size: 12px;
+font-weight: bold;
+margin-bottom: 6px;
+}
+
+.input-group input {
+width: 100%;
+padding: 13px;
+border: 1px solid #d8ded9;
+border-radius: 10px;
+outline: none;
+font-size: 14px;
+}
+
+.input-group input:focus {
+border-color: #16a34a;
+}
+
+.withdraw-btn {
+width: 100%;
+border: none;
+background: #17201a;
+color: white;
+padding: 13px;
+border-radius: 10px;
+font-size: 15px;
+font-weight: bold;
+cursor: pointer;
+transition: 0.2s;
+}
+
+.withdraw-btn:hover {
+background: #000000;
+}
+
+.withdraw-btn:active {
+transform: scale(0.98);
+}
+
+/* Activity */
+.activity {
+border: 1px solid #e3e7e4;
+border-radius: 18px;
+padding: 18px 16px;
+}
+
+.activity h2 {
+font-size: 17px;
+margin-bottom: 14px;
+}
+
+.empty {
+text-align: center;
+color: #8a938d;
+font-size: 13px;
+padding: 15px 0;
+}
+
+/* Footer */
+.footer {
+text-align: center;
+padding: 18px 10px 24px;
+}
+
+.privacy {
+color: #7b837e;
+font-size: 10px;
+text-decoration: none;
+}
+
+.privacy:hover {
+text-decoration: underline;
+}
+
+.copyright {
+color: #a0a6a2;
+font-size: 9px;
+margin-top: 7px;
+}
+
+/* Message */
+.message {
+display: none;
+position: fixed;
+left: 50%;
+bottom: 20px;
+transform: translateX(-50%);
+width: calc(100% - 35px);
+max-width: 445px;
+padding: 13px 15px;
+border-radius: 10px;
+background: #17201a;
+color: white;
+text-align: center;
+font-size: 13px;
+z-index: 100;
+}
+
+/* Mobile */
+@media (max-width: 360px) {
+.logo {
+font-size: 20px;
+}
+
+.balance strong {
+font-size: 16px;
+}
+
+.hero h1 {
+font-size: 24px;
+}
+
+.main {
+padding-left: 12px;
+padding-right: 12px;
+}
+}
+
+/* Desktop */
+@media (min-width: 600px) {
+body {
+padding: 20px 0;
+}
+
+.container {
+border-radius: 18px;
+overflow: hidden;
+min-height: auto;
+}
+}
