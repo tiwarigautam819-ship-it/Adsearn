@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#16a34a">
+
+  <title>AdsnEARN - Let's Earn With Ads</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+
+      <div class="logo">
+        AdsnEARN
+      </div>
+
+      <div class="balance">
+        <small>Your Earning</small>
+        <strong id="balance">₹0</strong>
+      </div>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="main">
+
+      <!-- Hero -->
+      <section class="hero">
+
+        <h1>Let's Earn With Ads</h1>
+
+        <p>
+          Watch available ads and earn rewards.
+        </p>
+
+      </section>
+
+
+      <!-- Watch Ads -->
+      <section class="earn-card">
+
+        <div class="earn-icon">
+          ▶
+        </div>
+
+        <h2>
+          Watch Ads & Earn
+        </h2>
+
+        <p>
+          Watch an available advertisement and get
+          <strong>₹1</strong> reward.
+        </p>
+
+        <button
+          class="watch-btn"
+          onclick="watchAd()"
+        >
+          ▶ Watch Ad — Earn ₹1
+        </button>
+
+      </section>
+
+
+      <!-- Statistics -->
+      <section class="stats">
+
+        <div class="stat-box">
+
+          <small>
+            Today's Earnings
+          </small>
+
+          <strong id="todayEarning">
+            ₹0
+          </strong>
+
+        </div>
+
+
+        <div class="stat-box">
+
+          <small>
+            Ads Watched
+          </small>
+
+          <strong id="adsWatched">
+            0
+          </strong>
+
+        </div>
+
+      </section>
+
+
+      <!-- Withdrawal -->
+      <section class="withdraw-card">
+
+        <div class="withdraw-title">
+
+          <h2>
+            Withdraw
+          </h2>
+
+          <span class="minimum">
+            Min. ₹500
+          </span>
+
+        </div>
+
+
+        <p>
+          Enter your UPI ID and withdrawal amount.
+        </p>
+
+
+        <div class="input-group">
+
+          <label for="upi">
+            UPI ID
+          </label>
+
+          <input
+            type="text"
+            id="upi"
+            placeholder="example@upi"
+            autocomplete="off"
+          >
+
+        </div>
+
+
+        <div class="input-group">
+
+          <label for="amount">
+            Withdrawal Amount
+          </label>
+
+          <input
+            type="number"
+            id="amount"
+            placeholder="Minimum ₹500"
+            min="500"
+          >
+
+        </div>
+
+
+        <button
+          class="withdraw-btn"
+          onclick="withdraw()"
+        >
+          Withdraw Now
+        </button>
+
+      </section>
+
+
+      <!-- Recent Activity -->
+      <section class="activity">
+
+        <h2>
+          Recent Activity
+        </h2>
+
+        <div
+          class="empty"
+          id="activity"
+        >
+          No activity yet.
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+      <a
+        href="#"
+        class="privacy"
+      >
+        Privacy Policy
+      </a>
+
+      <div class="copyright">
+        © 2026 AdsnEARN. All rights reserved.
+      </div>
+
+    </footer>
+
+  </div>
+
+
+  <!-- Message -->
+  <div
+    class="message"
+    id="message"
+  ></div>
+
+
+  <!-- JavaScript -->
+  <script>
+
+    /*
+      DEMO FRONTEND ONLY
+
+      This version does not connect to:
+
+      - Database
+      - Real advertising network
+      - WhatsApp
+      - Payment gateway
+
+      These features can be connected later.
+    */
+
+
+    let balance = 0;
+    let todayEarning = 0;
+    let adsWatched = 0;
+
+
+    /* Show Message */
+    function showMessage(text) {
+
+      const message =
+        document.getElementById("message");
+
+      message.innerText = text;
+
+      message.style.display = "block";
+
+
+      setTimeout(() => {
+
+        message.style.display = "none";
+
+      }, 2500);
+
+    }
+
+
+    /* Update Balance & Statistics */
+    function updateDisplay() {
+
+      document.getElementById("balance").innerText =
+        "₹" + balance;
+
+
+      document.getElementById("todayEarning").innerText =
+        "₹" + todayEarning;
+
+
+      document.getElementById("adsWatched").innerText =
+        adsWatched;
+
+    }
+
+
+    /* Watch Ad */
+    function watchAd() {
+
+      /*
+        Demo action only.
+
+        Real advertisement integration
+        will be added later.
+      */
+
+
+      balance += 1;
+
+      todayEarning += 1;
+
+      adsWatched += 1;
+
+
+      updateDisplay();
+
+
+      document.getElementById("activity").innerHTML =
+        "You earned ₹1 from watching an ad.";
+
+
+      showMessage(
+        "🎉 ₹1 added to your demo balance!"
+      );
+
+    }
+
+
+    /* Withdrawal */
+    function withdraw() {
+
+      const upi =
+        document.getElementById("upi").value.trim();
+
+
+      const amount =
+        Number(
+          document.getElementById("amount").value
+        );
+
+
+      /* Check UPI */
+      if (upi === "") {
+
+        showMessage(
+          "Please enter your UPI ID."
+        );
+
+        return;
+
+      }
+
+
+      /* Check Amount */
+      if (
+        amount < 500 ||
+        isNaN(amount)
+      ) {
+
+        showMessage(
+          "Minimum withdrawal amount is ₹500."
+        );
+
+        return;
+
+      }
+
+
+      /* Check Balance */
+      if (amount > balance) {
+
+        showMessage(
+          "Insufficient balance."
+        );
+
+        return;
+
+      }
+
+
+      /*
+        Demo only.
+
+        No real payment is made here.
+
+        WhatsApp/backend integration
+        can be added later.
+      */
+
+
+      showMessage(
+        "Withdrawal request submitted for demo."
+      );
+
+    }
+
+
+    /* Initial Display */
+    updateDisplay();
+
+  </script>
+
+</body>
+</html>
